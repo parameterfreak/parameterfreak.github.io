@@ -105,7 +105,7 @@ header:
     <div class="lp-wrap">
       <p class="lp-eyebrow">Status</p>
       <h2 class="lp-h2">지금 되는 것, 아직 안 되는 것</h2>
-      <p class="lp-sub">2026년 9월에 v0.9를 내고 지금은 v0.10을 만들고 있습니다. 주간 진행 상황은 <a href="{{ base_path }}/changelog/">개발 노트</a>에 남깁니다.</p>
+      <p class="lp-sub">2026년 11월에 v0.10을 내고 지금은 v0.11을 만들고 있습니다. 주간 진행 상황은 <a href="{{ base_path }}/changelog/">개발 노트</a>에 남깁니다.</p>
       <div class="lp-cards lp-cards--2">
         <div class="lp-card">
           <h3 class="lp-card__title">되는 것</h3>
@@ -117,13 +117,13 @@ header:
             <li>Prometheus 기반 TPS·지연시간·GPU·노드 사용률 메트릭, 조직 전체 모니터링 대시보드, Pod 로그</li>
             <li>설정 변경 롤아웃과 실패 시 자동 롤백, 클러스터 간 Failover, 운영 알림</li>
             <li>조직·권한 체계와 조직별 정책, 관리자 콘솔, API 키별 요청·토큰 한도</li>
+            <li>배포별 성능 벤치마크(응답 지연·처리량·GPU 활용도)를 화면에서 실행하고 기록 보관</li>
           </ul>
         </div>
         <div class="lp-card">
           <h3 class="lp-card__title">아직 안 되는 것</h3>
           <ul class="lp-check">
             <li>모델이 요구하는 자원과 GPU 토폴로지(NVLink/PCIe/NUMA)를 보고 클러스터를 자동으로 고르는 배치. 다음 버전(v0.11)에서 다시 설계합니다.</li>
-            <li>벤치마크 화면. 배포별 성능 기준값을 재는 기능은 서버 쪽에 들어갔고, 화면은 작업 중입니다.</li>
             <li>GPU 클러스터 추가를 명령 한 줄로 끝내는 것. 지금은 가이드를 따라 직접 구성합니다.</li>
             <li>다른 환경에서의 검증. 지금까지는 제 클러스터에서만 돌려봤습니다.</li>
             <li>소스 공개. 비공개로 진행하고, 과정은 개발 노트로 남깁니다.</li>
