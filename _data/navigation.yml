@@ -26,10 +26,6 @@ main:
   - title: "Projects"
     url: /products/
 
-  - title: "Changelog"
-    url: /changelog/
-    desktop_only: true
-
   - title: "Blog"
     url: /posts/
 

@@ -54,10 +54,10 @@ redirect_from:
           <p class="lp-card__body">플랫폼 위에 올려 쓰려고 만드는 것들. AI 문서 생성 PaperOps, RAG 데이터셋 버전 관리 DataProc, MCP 도구 등.</p>
           <span class="lp-card__more">프로젝트 보기 →</span>
         </a>
-        <a class="lp-card" href="{{ base_path }}/changelog/#lexem">
+        <a class="lp-card" href="{{ base_path }}/posts/">
           <h3 class="lp-card__title">AI 연구</h3>
-          <p class="lp-card__body">도메인 특화 임베딩과 검색·RAG 구조를 파고 있고, 다음으로 시계열·로그 데이터를 보고 있습니다. 이상탐지가 그중 먼저 풀어보려는 문제입니다. 진행 상황은 개발 노트에 남깁니다.</p>
-          <span class="lp-card__more">연구 노트 보기 →</span>
+          <p class="lp-card__body">도메인 특화 임베딩과 검색·RAG 구조를 파고 있고, 다음으로 시계열·로그 데이터를 보고 있습니다. 이상탐지가 그중 먼저 풀어보려는 문제입니다. 정리한 내용은 블로그에 씁니다.</p>
+          <span class="lp-card__more">블로그 보기 →</span>
         </a>
       </div>
     </div>
@@ -80,25 +80,6 @@ redirect_from:
         </a>
       {% endfor %}
       <p style="margin:1.5rem 0 0;"><a class="lp-card__more" href="{{ base_path }}/posts/">블로그 →</a></p>
-    </div>
-  </section>
-
-  <!-- ===================== CHANGELOG ===================== -->
-  <section class="lp-section lp-section--soft">
-    <div class="lp-wrap">
-      <p class="lp-eyebrow">Changelog</p>
-      <h2 class="lp-h2">최근 개발 노트</h2>
-      {% assign notes = site.changelog | sort: "date" | reverse %}
-      {% for post in notes limit: 4 %}
-        <a class="lp-post" href="{{ base_path }}{{ post.url }}">
-          <h3 class="lp-post__title">{{ post.title }}</h3>
-          <div class="lp-post__meta">
-            <span class="lp-post__tag">{{ post.categories[0] }}</span>
-            <span class="lp-post__date">{{ post.date | date: "%Y.%m.%d" }}</span>
-          </div>
-        </a>
-      {% endfor %}
-      <p style="margin:1.5rem 0 0;"><a class="lp-card__more" href="{{ base_path }}/changelog/">전체 Changelog →</a></p>
     </div>
   </section>
 

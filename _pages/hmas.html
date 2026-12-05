@@ -29,7 +29,7 @@ header:
       </p>
       <div class="lp-cta">
         <a class="lp-btn lp-btn--primary" href="{{ base_path }}/products/h-mas/">자세한 문서 →</a>
-        <a class="lp-btn lp-btn--ghost" href="{{ base_path }}/changelog/">개발 노트</a>
+        <a class="lp-btn lp-btn--ghost" href="#notes">릴리스 노트</a>
       </div>
       <div class="lp-shot" style="max-width:960px;margin:3rem auto 0;">
         <img src="{{ base_path }}/images/portfolio/hmas/v0.7/02-dashboard.png" alt="H-MAS 통합 대시보드" width="1600" height="900"/>
@@ -105,7 +105,7 @@ header:
     <div class="lp-wrap">
       <p class="lp-eyebrow">Status</p>
       <h2 class="lp-h2">지금 되는 것, 아직 안 되는 것</h2>
-      <p class="lp-sub">2026년 11월에 v0.10을 내고 지금은 v0.11을 만들고 있습니다. 주간 진행 상황은 <a href="{{ base_path }}/changelog/">개발 노트</a>에 남깁니다.</p>
+      <p class="lp-sub">2026년 11월에 v0.10을 내고 지금은 v0.11을 만들고 있습니다. 버전별 변경 사항은 <a href="#notes">릴리스 노트</a>에 정리합니다.</p>
       <div class="lp-cards lp-cards--2">
         <div class="lp-card">
           <h3 class="lp-card__title">되는 것</h3>
@@ -126,7 +126,7 @@ header:
             <li>모델이 요구하는 자원과 GPU 토폴로지(NVLink/PCIe/NUMA)를 보고 클러스터를 자동으로 고르는 배치. 다음 버전(v0.11)에서 다시 설계합니다.</li>
             <li>GPU 클러스터 추가를 명령 한 줄로 끝내는 것. 지금은 가이드를 따라 직접 구성합니다.</li>
             <li>다른 환경에서의 검증. 지금까지는 제 클러스터에서만 돌려봤습니다.</li>
-            <li>소스 공개. 비공개로 진행하고, 과정은 개발 노트로 남깁니다.</li>
+            <li>소스 공개. 비공개로 진행하고, 과정은 릴리스 노트와 블로그 글로 남깁니다.</li>
           </ul>
         </div>
       </div>
@@ -143,6 +143,23 @@ header:
       <p class="lp-eyebrow">Fit</p>
       <h2 class="lp-h2">이런 환경을 생각하고 만듭니다</h2>
       <p class="lp-sub">GPU 서버가 몇 대에서 수십 대, 클라우드는 쓰기 어렵고, 서빙만 보는 사람은 따로 없는 곳. 기존 Kubernetes 위에 설치하고, 데이터와 모델은 그 안에 머뭅니다. 클러스터 하나에서 시작해 GPU 서버가 늘면 클러스터를 더 붙이면 됩니다.</p>
+    </div>
+  </section>
+
+  <!-- ===================== 글 ===================== -->
+  <section class="lp-section lp-section--soft" id="notes">
+    <div class="lp-wrap">
+      <p class="lp-eyebrow">Notes</p>
+      <h2 class="lp-h2">릴리스 노트와 관련 글</h2>
+      <p class="lp-sub">2026년 1월부터 매주 이터레이션을 돌리며 버전을 냈습니다. 버전별 변경 사항과 설계·비교 글입니다.</p>
+      {% assign hmas_posts = site.posts | where_exp: "p", "p.categories contains 'H-MAS'" %}
+      {% for post in hmas_posts %}
+        <a class="lp-post" href="{{ base_path }}{{ post.url }}">
+          <h3 class="lp-post__title">{{ post.title | markdownify | remove: "<p>" | remove: "</p>" }}</h3>
+          <div class="lp-post__meta"><span class="lp-post__date">{{ post.date | date: "%Y.%m.%d" }}</span></div>
+        </a>
+      {% endfor %}
+      <p style="margin:1.5rem 0 0;"><a class="lp-card__more" href="{{ base_path }}/changelog/">주간 개발 노트 전체 →</a></p>
     </div>
   </section>
 
