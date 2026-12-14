@@ -23,7 +23,7 @@ main:
   #- title: "About"
   #  url: /about/
 
-  - title: "Projects"
+  - title: "Products"
     url: /products/
 
   - title: "Blog"
