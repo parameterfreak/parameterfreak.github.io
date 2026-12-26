@@ -25,9 +25,17 @@ main:
 
   - title: "Products"
     url: /products/
+    children:
+      - title: "H-MAS"
+        desc: "온프레미스 AI 서빙 플랫폼"
+        url: /hmas/
+      - title: "PaperOps"
+        desc: "AI 문서 작성 플랫폼"
+        url: /products/paperops/
 
   - title: "Solutions"
     url: /solutions/
+    children_from: solutions    # _data/solutions.yml 의 title, url 을 드롭다운에 쓴다
 
   - title: "Blog"
     url: /posts/

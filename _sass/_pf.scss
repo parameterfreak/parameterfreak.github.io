@@ -94,6 +94,41 @@ a { color: var(--pf-blue); }
   a { color: var(--pf-grey); text-decoration: none; white-space: nowrap; }
   a:hover, a[aria-current="page"] { color: var(--pf-ink); }
 }
+/* dropdown: only where hovering works and there is room; phones go straight to the page */
+.pf-nav__menu { display: none; }
+@media (min-width: 601px) and (hover: hover) {
+  .pf-nav__item { position: relative; }
+  .pf-nav__parent::after {
+    content: "";
+    display: inline-block;
+    width: 0.32rem;
+    height: 0.32rem;
+    margin-left: 0.4rem;
+    border-right: 1.5px solid currentColor;
+    border-bottom: 1.5px solid currentColor;
+    transform: translateY(-0.18rem) rotate(45deg);
+  }
+  .pf-nav__item:hover .pf-nav__menu,
+  .pf-nav__item:focus-within .pf-nav__menu { display: block; }
+  .pf-nav__item.is-closed .pf-nav__menu { display: none; }
+  .pf-nav__menu {
+    position: absolute;
+    top: 100%;
+    left: -1rem;
+    z-index: 30;
+    min-width: 13rem;
+    margin: 0;
+    padding: 0.75rem 0 0;                  /* transparent bridge so the pointer can cross the gap */
+    list-style: none;
+    filter: drop-shadow(0 8px 20px rgba(0, 0, 0, 0.1));
+    li { margin: 0; background: var(--pf-bg); border: 1px solid var(--pf-line); border-width: 0 1px; }
+    li:first-child { padding-top: 0.4rem; border-top-width: 1px; border-radius: 10px 10px 0 0; }
+    li:last-child { padding-bottom: 0.4rem; border-bottom-width: 1px; border-radius: 0 0 10px 10px; }
+    a { display: block; padding: 0.5rem 1rem; line-height: 1.5; }
+    a:hover, a:focus-visible { background: var(--pf-soft); }
+    span { display: block; font-size: 0.8rem; font-weight: 400; color: var(--pf-mute); }
+  }
+}
 .pf-nav__cta {
   background: var(--pf-blue);
   color: #fff !important;

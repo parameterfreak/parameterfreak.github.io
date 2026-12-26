@@ -5,9 +5,40 @@
     <a class="pf-nav__logo" href="{{ base_path }}/">parameterfreak</a>
     <nav class="pf-nav__links" aria-label="주 메뉴">
       {% for link in site.data.navigation.main %}
+        {% assign children = link.children %}
+        {% if link.children_from %}{% assign children = site.data[link.children_from] %}{% endif %}
+        {% if children %}
+        <div class="pf-nav__item">
+          <a class="pf-nav__parent" href="{{ base_path }}{{ link.url }}"{% if page.url contains link.url %} aria-current="page"{% endif %}>{{ link.title }}</a>
+          <ul class="pf-nav__menu" aria-label="{{ link.title }} 하위 메뉴">
+            {% for child in children %}
+            <li><a href="{{ base_path }}{{ child.url }}"{% if page.url == child.url %} aria-current="page"{% endif %}>{{ child.title }}{% if child.desc %}<span>{{ child.desc }}</span>{% endif %}</a></li>
+            {% endfor %}
+          </ul>
+        </div>
+        {% else %}
         <a href="{{ base_path }}{{ link.url }}"{% if link.desktop_only %} class="pf-nav__desktop"{% endif %}{% if page.url contains link.url %} aria-current="page"{% endif %}>{{ link.title }}</a>
+        {% endif %}
       {% endfor %}
       <a class="pf-nav__contact" href="{{ base_path }}/contact/"{% if page.url contains "/contact/" %} aria-current="page"{% endif %}>Contact</a>
     </nav>
   </div>
 </header>
+<script>
+  /* 드롭다운은 CSS(hover, focus-within)로 열리고, Esc 로 닫는 것만 여기서 처리 */
+  (function () {
+    var items = document.querySelectorAll('.pf-nav__item');
+    document.addEventListener('keydown', function (e) {
+      if (e.key !== 'Escape') return;
+      items.forEach(function (item) {
+        if (!item.matches(':hover, :focus-within')) return;
+        if (item.contains(document.activeElement)) item.querySelector('.pf-nav__parent').focus();
+        item.classList.add('is-closed');
+      });
+    });
+    items.forEach(function (item) {
+      item.addEventListener('mouseleave', function () { item.classList.remove('is-closed'); });
+      item.addEventListener('focusout', function (e) { if (!item.contains(e.relatedTarget)) item.classList.remove('is-closed'); });
+    });
+  })();
+</script>
