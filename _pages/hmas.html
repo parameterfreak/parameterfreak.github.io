@@ -3,7 +3,7 @@ layout: splash
 title: "H-MAS — 온프레미스 AI 서빙 플랫폼"
 permalink: /hmas/
 excerpt: "흩어진 GPU 서버를 하나로 묶어, AI 모델을 알맞은 하드웨어에 자동 배치하는 온프레미스 AI 서빙 플랫폼"
-description: "H-MAS는 흩어진 GPU 서버를 하나의 컨트롤 플레인으로 묶어 AI 모델을 알맞은 하드웨어에 자동 배치하는 온프레미스 AI 서빙 플랫폼입니다. 직접 만들고 있는 프로젝트로, vLLM·SGLang 모델 서빙, 단일 OpenAI 호환 추론 API, GPU 공유, 멀티 클러스터 스케줄링, 실시간 모니터링, 자동 롤백과 장애 복구를 제공합니다."
+description: "H-MAS는 흩어진 GPU 서버를 하나의 컨트롤 플레인으로 묶어 AI 모델을 알맞은 하드웨어에 자동 배치하는 온프레미스 AI 서빙 플랫폼입니다. vLLM·SGLang 모델 서빙, 단일 OpenAI 호환 추론 API, GPU 공유, 멀티 클러스터 스케줄링, 실시간 모니터링, 자동 롤백과 장애 복구를 제공합니다."
 keywords: "H-MAS, AI 서빙 플랫폼, 온프레미스 LLM 서빙, GPU 클러스터, 멀티 클러스터, GPU 공유, vLLM, SGLang, MLOps"
 header:
   og_image: portfolio/hmas/v0.7/02-dashboard.png
@@ -45,7 +45,7 @@ header:
       <p class="lp-sub">서버를 따로따로 관리하면 GPU가 남아도 제대로 쓰기 어렵습니다.</p>
       <div style="max-width:720px;">
         <p class="lp-card__body">모델 하나 띄우려면 서버에 들어가 yaml을 만지고, 어느 서버가 비어 있는지는 직접 <code>nvidia-smi</code>를 쳐봐야 알고, 안 쓰는 모델이 GPU를 며칠씩 잡고 있어도 아무도 모릅니다. 기본 Kubernetes는 GPU가 NVLink로 묶였는지 PCIe로 묶였는지 모르니 배치도 그냥 빈 곳에 됩니다.</p>
-        <p class="lp-card__body">vanilla Kubernetes에 vLLM을 직접 올리는 것과 비교해 본 기록은 <a href="{{ base_path }}/posts/2026/07/k8s-vllm-vs-hmas/">이 글</a>에 있습니다. 그 글에서 겪은 번거로움이 이 프로젝트의 출발점입니다.</p>
+        <p class="lp-card__body">vanilla Kubernetes에 vLLM을 직접 올리는 것과 비교해 본 기록은 <a href="{{ base_path }}/posts/2026/07/k8s-vllm-vs-hmas/">이 글</a>에 있습니다.</p>
       </div>
     </div>
   </section>
