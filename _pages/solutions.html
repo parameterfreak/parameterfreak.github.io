@@ -1,0 +1,48 @@
+---
+layout: splash
+title: "Solutions"
+permalink: /solutions/
+description: "사내 LLM 구축·운영, 기업용 LLM 게이트웨이, 사내 문서 검색·RAG, 업무 맞춤 AI 도구. 기업이 AI를 도입하며 부딪히는 문제를 고객 환경에 맞춰 해결합니다."
+author_profile: false
+---
+
+{% include base_path %}
+
+<style>
+#main { max-width: none !important; padding: 0 !important; margin-top: 0 !important; }
+.page__content { margin: 0 !important; }
+</style>
+
+<div class="lp">
+
+  <!-- ===================== HERO ===================== -->
+  <section class="lp-section lp-hero">
+    <div class="lp-wrap">
+      <p class="lp-hero__eyebrow">Solutions</p>
+      <h1 class="lp-hero__title lp-hero__title--calm"><span class="lp-line">AI를 업무에 들일 때</span> <span class="lp-line">부딪히는 문제를 해결합니다</span></h1>
+      <p class="lp-hero__lead">고객 환경에 맞춰 설계하고 구축합니다. 필요한 도구가 없으면 직접 만듭니다.</p>
+    </div>
+  </section>
+
+  <!-- ===================== 목록 ===================== -->
+  <section class="lp-section lp-section--soft">
+    <div class="lp-wrap">
+      <div class="lp-cards lp-cards--2">
+        {% for s in site.data.solutions %}
+        <a class="lp-card" href="{{ base_path }}{{ s.url }}">
+          <h2 class="lp-card__title">{{ s.title }}</h2>
+          <p class="lp-card__body">{{ s.tagline }}</p>
+          <ul class="lp-check">
+            {% for item in s.includes %}<li>{{ item }}</li>
+            {% endfor %}
+          </ul>
+          <span class="lp-card__more">자세히 보기 →</span>
+        </a>
+        {% endfor %}
+      </div>
+    </div>
+  </section>
+
+  {% include solution-contact.html %}
+
+</div>

@@ -1,0 +1,17 @@
+  <!-- ===================== 다른 솔루션 ===================== -->
+  <section class="lp-section">
+    <div class="lp-wrap">
+      <h2 class="lp-h2">다른 솔루션</h2>
+      <div class="lp-cards">
+        {% for s in site.data.solutions %}{% unless s.id == page.solution %}
+        <a class="lp-card" href="{{ base_path }}{{ s.url }}">
+          <h3 class="lp-card__title">{{ s.title }}</h3>
+          <p class="lp-card__body">{{ s.tagline }}</p>
+          <span class="lp-card__more">자세히 보기 →</span>
+        </a>
+        {% endunless %}{% endfor %}
+      </div>
+    </div>
+  </section>
+
+  {% include solution-contact.html %}

@@ -2,6 +2,9 @@
 title: "PaperOps"
 excerpt: "RAG 검색과 여러 LLM을 붙여 연구 자료를 분석하고 전문 문서를 작성하는 AI 문서 플랫폼"
 collection: portfolio
+solutions:
+  - 사내 문서 검색·RAG
+  - 업무 맞춤 AI 도구
 redirect_from:
   - /solution/paperops/
   - /portfolio/paperops/

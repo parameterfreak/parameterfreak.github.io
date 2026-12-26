@@ -1,0 +1,102 @@
+---
+layout: splash
+title: "사내 LLM 구축·운영"
+permalink: /solutions/llm/
+description: "사내 GPU 서버에 LLM을 올리고 여러 모델을 안정적으로 운영합니다. GPU 클러스터 구성, 모델 배포, GPU 공유, 장애 대응까지 구축합니다."
+solution: llm
+author_profile: false
+---
+
+{% include base_path %}
+
+<style>
+#main { max-width: none !important; padding: 0 !important; margin-top: 0 !important; }
+.page__content { margin: 0 !important; }
+</style>
+
+{% assign solution = site.data.solutions | where: "id", page.solution | first %}
+
+<div class="lp">
+
+  <!-- ===================== HERO ===================== -->
+  <section class="lp-section lp-hero">
+    <div class="lp-wrap">
+      <p class="lp-hero__eyebrow"><a href="{{ base_path }}/solutions/">Solutions</a></p>
+      <h1 class="lp-hero__title lp-hero__title--calm">{{ solution.title }}</h1>
+      <p class="lp-hero__lead lp-hero__lead--strong">{{ solution.tagline }}</p>
+      <p class="lp-hero__lead">고객 정보나 설계 문서를 외부로 보낼 수 없다면 LLM을 사내 GPU 서버에 직접 올려야 합니다. 첫 모델은 금방 뜹니다. 어려움은 그다음부터입니다. 서버마다 접속해 빈 GPU를 찾고, 작은 모델 하나가 GPU 한 장을 통째로 차지하고, 서버가 멈추면 사람이 다른 서버에 다시 올립니다.</p>
+    </div>
+  </section>
+
+  <!-- ===================== 구성 ===================== -->
+  <section class="lp-section lp-section--soft">
+    <div class="lp-wrap">
+      <h2 class="lp-h2">이렇게 구성합니다</h2>
+      <figure class="lp-diagram">
+        <div class="lp-flow">
+          <div class="lp-flow__col">
+            <p class="lp-flow__label">사용하는 곳</p>
+            <div class="lp-node"><b>운영 담당자</b><span>웹 콘솔에서 모델 배포</span></div>
+            <div class="lp-node"><b>사내 서비스</b><span>업무 시스템, 채팅 화면</span></div>
+          </div>
+          <div class="lp-flow__arrow" aria-hidden="true"></div>
+          <div class="lp-flow__col lp-flow__col--core">
+            <p class="lp-flow__label">LLM 운영 플랫폼</p>
+            <div class="lp-node"><b>배포 관리</b><span>어느 GPU에 올릴지 정하고 상태 유지</span></div>
+            <div class="lp-node"><b>통합 추론 주소</b><span>모든 모델을 주소 하나로 호출</span></div>
+            <div class="lp-node"><b>모니터링과 장애 대응</b><span>사용률 확인, 롤백, 재배치</span></div>
+          </div>
+          <div class="lp-flow__arrow" aria-hidden="true"></div>
+          <div class="lp-flow__col">
+            <p class="lp-flow__label">GPU 클러스터</p>
+            <div class="lp-node"><b>데이터센터</b><span>큰 모델 하나를 GPU 여러 장에</span></div>
+            <div class="lp-node"><b>연구실, 사무실</b><span>작은 모델 여러 개를 GPU 한 장에</span></div>
+          </div>
+        </div>
+        <figcaption>사내 네트워크 안에 구성하면 데이터와 모델이 모두 사내에 머뭅니다.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- ===================== 제공 범위 ===================== -->
+  <section class="lp-section">
+    <div class="lp-wrap">
+      <h2 class="lp-h2">이런 일을 합니다</h2>
+      <div class="lp-cards lp-cards--2">
+        <div class="lp-card">
+          <h3 class="lp-card__title">흩어진 GPU 서버를 한 화면에서</h3>
+          <p class="lp-card__body">여러 GPU 클러스터를 묶어 상태를 확인하고, 웹 콘솔에서 모델을 골라 배포합니다.</p>
+        </div>
+        <div class="lp-card">
+          <h3 class="lp-card__title">GPU 한 장을 나눠 쓰기</h3>
+          <p class="lp-card__body">GPU 메모리를 나눠 작은 모델 여러 개를 한 장에 함께 올립니다.</p>
+        </div>
+        <div class="lp-card">
+          <h3 class="lp-card__title">장애와 변경에 대비</h3>
+          <p class="lp-card__body">설정 변경이 실패하면 이전 설정으로 되돌리고, 클러스터에 장애가 나면 다른 클러스터로 재배치합니다.</p>
+        </div>
+        <div class="lp-card">
+          <h3 class="lp-card__title">GPU 서버와 클러스터 구성</h3>
+          <p class="lp-card__body">보유한 GPU와 사내 네트워크에 맞춰 서버 구성부터 모델 선정까지 진행합니다.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== 확인한 사례 ===================== -->
+  <section class="lp-section lp-section--soft">
+    <div class="lp-wrap">
+      <h2 class="lp-h2">직접 확인한 사례</h2>
+      <div style="max-width:720px;">
+      <div class="lp-quote">
+        "몇 명이 동시에 쓸 수 있나요?"는 재 봐야 답할 수 있습니다.
+        <span class="lp-quote__src">1.7B 모델 배포를 실제 클러스터에서 측정했더니, 처리량은 동시 요청 4개에서 초당 약 370토큰으로 더 늘지 않았습니다. 구축할 때도 이렇게 모델마다 한계를 재고 기록해 필요한 장비를 판단합니다.</span>
+      </div>
+      </div>
+      <p class="lp-links"><a href="{{ base_path }}/posts/2026/07/k8s-vllm-vs-hmas/">Kubernetes에 직접 올리는 방식과 비교한 글 →</a></p>
+    </div>
+  </section>
+
+{% include solution-footer.html %}
+
+</div>

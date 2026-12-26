@@ -1,0 +1,112 @@
+---
+layout: splash
+title: "사내 문서 검색·RAG"
+permalink: /solutions/rag/
+description: "한글(HWP)과 PDF 등 사내 문서에 맞춘 검색 구조를 설계하고, 검색 품질을 측정하며 개선하는 RAG 시스템을 구축합니다."
+solution: rag
+author_profile: false
+---
+
+{% include base_path %}
+
+<style>
+#main { max-width: none !important; padding: 0 !important; margin-top: 0 !important; }
+.page__content { margin: 0 !important; }
+</style>
+
+{% assign solution = site.data.solutions | where: "id", page.solution | first %}
+
+<div class="lp">
+
+  <!-- ===================== HERO ===================== -->
+  <section class="lp-section lp-hero">
+    <div class="lp-wrap">
+      <p class="lp-hero__eyebrow"><a href="{{ base_path }}/solutions/">Solutions</a></p>
+      <h1 class="lp-hero__title lp-hero__title--calm">{{ solution.title }}</h1>
+      <p class="lp-hero__lead lp-hero__lead--strong">{{ solution.tagline }}</p>
+      <p class="lp-hero__lead">문서를 넣고 챗봇을 붙이면 데모는 금방 나옵니다. 막상 업무에 쓰면 제목이 비슷한 다른 규정을 근거로 답하고, 표 안에 있던 내용은 찾지 못합니다. "꽤 잘 찾는다"는 느낌만으로는 어디를 고쳐야 할지 알 수 없습니다.</p>
+    </div>
+  </section>
+
+  <!-- ===================== 구성 ===================== -->
+  <section class="lp-section lp-section--soft">
+    <div class="lp-wrap">
+      <h2 class="lp-h2">이렇게 구성합니다</h2>
+      <figure class="lp-diagram">
+        <div class="lp-pipes">
+          <div class="lp-pipe">
+            <p class="lp-flow__label">문서 준비</p>
+            <ol class="lp-pipe__steps">
+              <li><b>사내 문서</b><span>HWP, PDF, 규정집</span></li>
+              <li><b>내용 추출</b><span>표와 제목까지 보존</span></li>
+              <li><b>문서 나누기</b><span>구조와 길이에 맞게</span></li>
+              <li><b>검색 색인</b><span>의미로 찾도록 저장</span></li>
+            </ol>
+          </div>
+          <div class="lp-pipe">
+            <p class="lp-flow__label">질문과 답변</p>
+            <ol class="lp-pipe__steps">
+              <li><b>업무 질문</b><span>담당자가 묻는 그대로</span></li>
+              <li><b>문서 검색</b><span>관련 문서 찾기</span></li>
+              <li><b>근거 선별</b><span>답에 쓸 내용 고르기</span></li>
+              <li><b>답변</b><span>근거 문서와 함께</span></li>
+            </ol>
+          </div>
+          <div class="lp-pipe">
+            <p class="lp-flow__label">품질 개선</p>
+            <ol class="lp-pipe__steps">
+              <li><b>평가 질문</b><span>실제 질문과 정답 문서</span></li>
+              <li><b>검색 품질 측정</b><span>정답을 찾은 비율</span></li>
+              <li><b>원인 분류</b><span>틀린 질문을 유형별로</span></li>
+              <li><b>설계 조정</b><span>추출, 나누기, 검색 수정</span></li>
+            </ol>
+          </div>
+        </div>
+        <figcaption>문서를 준비하고 답하는 데서 끝내지 않고, 측정한 결과로 앞 단계를 고칩니다.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- ===================== 제공 범위 ===================== -->
+  <section class="lp-section">
+    <div class="lp-wrap">
+      <h2 class="lp-h2">이런 일을 합니다</h2>
+      <div class="lp-cards lp-cards--2">
+        <div class="lp-card">
+          <h3 class="lp-card__title">문서 추출과 검색 설계</h3>
+          <p class="lp-card__body">한글(HWP) 문서의 표처럼 변환하면서 빠지기 쉬운 내용부터 확인하고, 문서 구조에 맞는 검색 방식을 정합니다.</p>
+        </div>
+        <div class="lp-card">
+          <h3 class="lp-card__title">업무 질문으로 품질 측정</h3>
+          <p class="lp-card__body">실제 업무 질문과 정답 문서로 평가 기준을 만들고, 틀린 질문을 원인별로 나눠 고칠 순서를 정합니다.</p>
+        </div>
+        <div class="lp-card">
+          <h3 class="lp-card__title">자료를 바탕으로 답변</h3>
+          <p class="lp-card__body">올려 둔 자료를 의미로 검색하고, 찾은 내용을 바탕으로 답합니다.</p>
+        </div>
+        <div class="lp-card">
+          <h3 class="lp-card__title">문서 버전 관리</h3>
+          <p class="lp-card__body">검색에 쓰는 문서 묶음을 버전으로 남기고, 필요하면 이전 버전의 내용으로 되돌립니다.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== 확인한 사례 ===================== -->
+  <section class="lp-section lp-section--soft">
+    <div class="lp-wrap">
+      <h2 class="lp-h2">직접 확인한 사례</h2>
+      <div style="max-width:720px;">
+      <div class="lp-stats lp-stats--2" style="margin-top:2.4rem;">
+        <div class="lp-stat"><div class="lp-stat__num">79%</div><div class="lp-stat__label">문서를 나누지 않고 검색</div></div>
+        <div class="lp-stat"><div class="lp-stat__num">92%</div><div class="lp-stat__label">512토큰 단위로 나눠 검색</div></div>
+      </div>
+      <p class="lp-note" style="margin-top:1.2rem;">정답 문서가 검색 결과 5위 안에 든 비율입니다. 공공기관 업무 매뉴얼과 질문 76개로 실험했고, 임베딩 모델은 같습니다. 문서에 따라 결과는 달라집니다.</p>
+      </div>
+      <p class="lp-links"><a href="{{ base_path }}/posts/2026/09/rag-chunk-size/">위 실험을 정리한 글 →</a> <a href="{{ base_path }}/posts/2026/09/rag-retrieval-metrics/">검색 품질을 측정하는 방법 →</a></p>
+    </div>
+  </section>
+
+{% include solution-footer.html %}
+
+</div>

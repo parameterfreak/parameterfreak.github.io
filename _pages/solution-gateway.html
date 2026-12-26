@@ -1,0 +1,104 @@
+---
+layout: splash
+title: "기업용 LLM 게이트웨이"
+permalink: /solutions/gateway/
+description: "사내 LLM과 외부 AI 서비스를 하나의 주소로 묶고, API 키별 권한과 한도, 사용 기록을 한곳에서 관리하는 LLM 게이트웨이를 구축합니다."
+solution: gateway
+author_profile: false
+---
+
+{% include base_path %}
+
+<style>
+#main { max-width: none !important; padding: 0 !important; margin-top: 0 !important; }
+.page__content { margin: 0 !important; }
+</style>
+
+{% assign solution = site.data.solutions | where: "id", page.solution | first %}
+
+<div class="lp">
+
+  <!-- ===================== HERO ===================== -->
+  <section class="lp-section lp-hero">
+    <div class="lp-wrap">
+      <p class="lp-hero__eyebrow"><a href="{{ base_path }}/solutions/">Solutions</a></p>
+      <h1 class="lp-hero__title lp-hero__title--calm">{{ solution.title }}</h1>
+      <p class="lp-hero__lead lp-hero__lead--strong">{{ solution.tagline }}</p>
+      <p class="lp-hero__lead">어떤 부서는 외부 AI 서비스를, 어떤 부서는 사내 모델을 씁니다. API 키는 서비스마다 흩어져 있고, 모델을 바꾸려면 연결된 프로그램을 모두 고쳐야 합니다. 한 서비스가 요청을 몰아 보내면 다른 서비스까지 느려지는데, 어디서 보냈는지 찾기도 쉽지 않습니다.</p>
+    </div>
+  </section>
+
+  <!-- ===================== 구성 ===================== -->
+  <section class="lp-section lp-section--soft">
+    <div class="lp-wrap">
+      <h2 class="lp-h2">이렇게 구성합니다</h2>
+      <figure class="lp-diagram">
+        <div class="lp-flow">
+          <div class="lp-flow__col">
+            <p class="lp-flow__label">요청하는 곳</p>
+            <div class="lp-node"><b>부서별 서비스</b></div>
+            <div class="lp-node"><b>AI 에이전트</b></div>
+            <div class="lp-node"><b>채팅 화면, 개발 도구</b></div>
+          </div>
+          <div class="lp-flow__arrow" aria-hidden="true"></div>
+          <div class="lp-flow__col lp-flow__col--core">
+            <p class="lp-flow__label">LLM 게이트웨이</p>
+            <div class="lp-node"><b>인증과 권한</b><span>API 키별로 쓸 수 있는 모델 확인</span></div>
+            <div class="lp-node"><b>사용 한도</b><span>분당 요청 수와 토큰 수 제한</span></div>
+            <div class="lp-node"><b>모델 연결</b><span>요청에 적힌 모델로 전달</span></div>
+            <div class="lp-node"><b>사용 기록</b><span>사용자, 응답 시간, 토큰 기록</span></div>
+          </div>
+          <div class="lp-flow__arrow" aria-hidden="true"></div>
+          <div class="lp-flow__col">
+            <p class="lp-flow__label">모델</p>
+            <div class="lp-node"><b>사내 LLM</b><span>사내 GPU 서버에서 운영</span></div>
+            <div class="lp-node"><b>외부 AI 서비스</b><span>고객사가 계약한 서비스</span></div>
+          </div>
+        </div>
+        <figcaption>사내 모델과 외부 AI 서비스를 같은 창구에서 관리합니다.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- ===================== 제공 범위 ===================== -->
+  <section class="lp-section">
+    <div class="lp-wrap">
+      <h2 class="lp-h2">이런 일을 합니다</h2>
+      <div class="lp-cards lp-cards--2">
+        <div class="lp-card">
+          <h3 class="lp-card__title">주소 하나로 연결</h3>
+          <p class="lp-card__body">모델이 늘거나 바뀌어도 주소는 그대로 두고, 요청에 적힌 모델 이름으로 연결합니다. OpenAI 형식과 Anthropic 형식을 모두 받습니다.</p>
+        </div>
+        <div class="lp-card">
+          <h3 class="lp-card__title">키마다 권한과 한도</h3>
+          <p class="lp-card__body">API 키별로 쓸 수 있는 모델과 분당 요청 수, 토큰 수를 정합니다.</p>
+        </div>
+        <div class="lp-card">
+          <h3 class="lp-card__title">요청 단위 사용 기록</h3>
+          <p class="lp-card__body">누가 어떤 키로 호출했는지, 응답 시간과 토큰을 얼마나 썼는지 확인합니다.</p>
+        </div>
+        <div class="lp-card">
+          <h3 class="lp-card__title">외부 AI 서비스 연동</h3>
+          <p class="lp-card__body">외부 AI 서비스도 같은 창구로 묶고, 어떤 업무를 사내 모델과 외부 모델 중 어디로 보낼지 기준을 함께 정합니다.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== 확인한 사례 ===================== -->
+  <section class="lp-section lp-section--soft">
+    <div class="lp-wrap">
+      <h2 class="lp-h2">직접 확인한 사례</h2>
+      <div style="max-width:720px;">
+      <div class="lp-quote">
+        응답이 정상이어도, 사용량은 0으로 기록될 수 있습니다.
+        <span class="lp-quote__src">직접 만든 추론 플랫폼에 실제 AI 에이전트를 붙여 점검했더니, 일부 API 형식은 호출에 성공하고도 토큰이 0으로 집계돼 사용 한도를 피해 갔습니다. 요청 한 번을 보내 보는 것으로는 드러나지 않는 문제입니다. 지금은 두 형식 모두 같은 인증, 집계, 한도를 거칩니다.</span>
+      </div>
+      </div>
+      <p class="lp-links"><a href="{{ base_path }}/posts/2026/12/h-mas-agent-studio/">AI 에이전트를 붙여 점검한 글 →</a></p>
+    </div>
+  </section>
+
+{% include solution-footer.html %}
+
+</div>

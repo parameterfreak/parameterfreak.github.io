@@ -3,6 +3,9 @@ title: "H-MAS — Hardware-aware Multi-Cluster AI Serving Platform"
 excerpt: "흩어진 GPU 서버를 하나로 묶어, AI 모델을 알맞은 하드웨어에 배치하는 온프레미스 AI 서빙 플랫폼"
 collection: portfolio
 link: /hmas/
+solutions:
+  - 사내 LLM 구축·운영
+  - 기업용 LLM 게이트웨이
 redirect_from:
   - /solution/H-MAS/
   - /portfolio/H-MAS/
