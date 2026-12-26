@@ -55,7 +55,7 @@ header:
     <div class="lp-wrap">
       <p class="lp-eyebrow">How</p>
       <h2 class="lp-h2">GPU를 묶고, 자동 배치하는 구조</h2>
-      <p class="lp-sub">흩어진 GPU 서버를 하나의 컨트롤 플레인으로 묶고, 모델을 알맞은 하드웨어에 배치합니다. 처음에는 클러스터를 고성능(HP)/가성비(GP)로 미리 나눠 뒀는데, 지금은 그 분류를 걷어내고 각 클러스터에 실제로 어떤 GPU가 있는지를 기준으로 삼습니다.</p>
+      <p class="lp-sub">흩어진 GPU 서버를 하나의 컨트롤 플레인으로 묶고, 각 클러스터의 실제 GPU 구성을 기준으로 모델을 배치합니다.</p>
       <figure class="lp-figure" style="max-width:960px;margin:0 auto 2.5rem;">
         <img src="{{ base_path }}/images/portfolio/hmas/architecture-2611-external.png" alt="H-MAS 구조: 웹 콘솔과 애플리케이션이 H-MAS를 거쳐 여러 GPU 클러스터에 모델을 배치하고 추론을 요청하는 구조" width="3200" height="1532"/>
         <figcaption>흩어진 이기종 GPU 클러스터를 하나의 서빙 플랫폼으로 (2026년 11월 기준)</figcaption>
@@ -67,7 +67,7 @@ header:
           <div class="lp-vitem"><b>GPU 공유</b><span>GPU 1장을 메모리 단위로 나눠 작은 모델 여러 개를 함께 올립니다</span></div>
         </div>
         <div class="lp-vlist">
-          <div class="lp-vitem"><b>하드웨어 인지 배치 <span class="lp-tag">진행 중</span></b><span>클러스터별 GPU 종류를 보고 배치 대상을 정합니다. 모델이 요구하는 자원과 GPU 토폴로지까지 보고 자동으로 고르는 배치는 다시 설계하고 있습니다</span></div>
+          <div class="lp-vitem"><b>하드웨어 인지 배치</b><span>클러스터마다 어떤 GPU가 몇 장 있는지 파악해, 모델을 배치할 클러스터를 정합니다</span></div>
           <div class="lp-vitem"><b>운영 자동화</b><span>설정 변경은 롤아웃으로 반영하고, 실패하면 자동 롤백. 클러스터 장애 시 다른 클러스터로 재배치</span></div>
           <div class="lp-vitem lp-vitem--accent"><b>인프라 레이어</b><span>vLLM·SGLang 같은 추론 엔진을 대체하는 게 아니라 그 위에서 동작</span></div>
         </div>
