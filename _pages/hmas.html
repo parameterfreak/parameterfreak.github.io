@@ -24,7 +24,7 @@ header:
       <p class="lp-hero__eyebrow">H-MAS · Hardware-aware Multi-Cluster AI Serving Platform</p>
       <h1 class="lp-hero__title"><span class="lp-line">흩어진 GPU 서버를 하나로 묶어,</span> <span class="lp-line">AI 모델을 <u>알맞은 하드웨어에</u> 자동 배치</span></h1>
       <p class="lp-hero__lead">
-        남는 GPU 서버 몇 대를 하나로 묶어 쓰려고 만들고 있는 온프레미스 서빙 플랫폼입니다.
+        여러 곳에 흩어진 GPU 서버를 하나로 묶어 운영하는 온프레미스 AI 서빙 플랫폼입니다.
         웹 콘솔에서 모델을 고르면 알맞은 클러스터에 배포됩니다.
       </p>
       <div class="lp-cta">
@@ -41,15 +41,11 @@ header:
   <section class="lp-section">
     <div class="lp-wrap">
       <p class="lp-eyebrow">Why</p>
-      <h2 class="lp-h2">왜 만들기 시작했나</h2>
-      <p class="lp-sub">GPU 서버가 몇 대 있는데 각각 따로 놀고 있었습니다.</p>
+      <h2 class="lp-h2">GPU 서버가 늘수록 운영은 복잡해집니다</h2>
+      <p class="lp-sub">서버를 따로따로 관리하면 GPU가 남아도 제대로 쓰기 어렵습니다.</p>
       <div style="max-width:720px;">
         <p class="lp-card__body">모델 하나 띄우려면 서버에 들어가 yaml을 만지고, 어느 서버가 비어 있는지는 직접 <code>nvidia-smi</code>를 쳐봐야 알고, 안 쓰는 모델이 GPU를 며칠씩 잡고 있어도 아무도 모릅니다. 기본 Kubernetes는 GPU가 NVLink로 묶였는지 PCIe로 묶였는지 모르니 배치도 그냥 빈 곳에 됩니다.</p>
         <p class="lp-card__body">vanilla Kubernetes에 vLLM을 직접 올리는 것과 비교해 본 기록은 <a href="{{ base_path }}/posts/2026/07/k8s-vllm-vs-hmas/">이 글</a>에 있습니다. 그 글에서 겪은 번거로움이 이 프로젝트의 출발점입니다.</p>
-      </div>
-      <div class="lp-quote">
-        "웹 화면에서 모델을 띄우고, GPU 점유율을 보고, 미사용 모델은 자동 해제하고, 장애 나면 알림 받고 싶다."
-        <span class="lp-quote__src">— 처음에 적어둔 한 줄 목표. 아직도 이 문장 기준으로 만듭니다.</span>
       </div>
     </div>
   </section>
@@ -100,35 +96,25 @@ header:
     </div>
   </section>
 
-  <!-- ===================== 현재 상태 ===================== -->
+  <!-- ===================== 주요 기능 ===================== -->
   <section class="lp-section lp-section--soft">
     <div class="lp-wrap">
-      <p class="lp-eyebrow">Status</p>
-      <h2 class="lp-h2">지금 되는 것, 아직 안 되는 것</h2>
-      <p class="lp-sub">2026년 11월에 v0.10을 내고 지금은 v0.11을 만들고 있습니다. 버전별 변경 사항은 <a href="#notes">릴리스 노트</a>에 정리합니다.</p>
-      <div class="lp-cards lp-cards--2">
-        <div class="lp-card">
-          <h3 class="lp-card__title">되는 것</h3>
-          <ul class="lp-check">
-            <li>모델 등록 → 배포 → API 호출까지 멀티 클러스터에서 동작</li>
-            <li>모든 배포를 OpenAI 호환 주소 하나로 호출. 오픈소스 채팅 UI를 기본 설정 그대로 붙여 도구 호출(tool calling)까지 확인했습니다 (Qwen 계열)</li>
-            <li>서빙 런타임은 vLLM·SGLang. GPU 전용으로 방향을 정하면서 다른 런타임은 뺐고, 임베딩도 vLLM으로 서빙합니다</li>
-            <li>GPU 1장을 메모리 단위로 나눠 여러 모델을 올리는 GPU 공유</li>
-            <li>Prometheus 기반 TPS·지연시간·GPU·노드 사용률 메트릭, 조직 전체 모니터링 대시보드, Pod 로그</li>
-            <li>설정 변경 롤아웃과 실패 시 자동 롤백, 클러스터 간 Failover, 운영 알림</li>
-            <li>조직·권한 체계와 조직별 정책, 관리자 콘솔, API 키별 요청·토큰 한도</li>
-            <li>배포별 성능 벤치마크(응답 지연·처리량·GPU 활용도)를 화면에서 실행하고 기록 보관</li>
-          </ul>
-        </div>
-        <div class="lp-card">
-          <h3 class="lp-card__title">아직 안 되는 것</h3>
-          <ul class="lp-check">
-            <li>모델이 요구하는 자원과 GPU 토폴로지(NVLink/PCIe/NUMA)를 보고 클러스터를 자동으로 고르는 배치. 다음 버전(v0.11)에서 다시 설계합니다.</li>
-            <li>GPU 클러스터 추가를 명령 한 줄로 끝내는 것. 지금은 가이드를 따라 직접 구성합니다.</li>
-            <li>다른 환경에서의 검증. 지금까지는 제 클러스터에서만 돌려봤습니다.</li>
-            <li>소스 공개. 비공개로 진행하고, 과정은 릴리스 노트와 블로그 글로 남깁니다.</li>
-          </ul>
-        </div>
+      <p class="lp-eyebrow">Features</p>
+      <h2 class="lp-h2">주요 기능</h2>
+      <p class="lp-sub">v0.10 기준입니다. 버전별 변경 사항은 <a href="#notes">릴리스 노트</a>에서 볼 수 있습니다.</p>
+      <div class="lp-split" style="align-items:start;">
+        <ul class="lp-check">
+          <li>모델 등록부터 배포, API 호출까지 여러 클러스터를 한곳에서 관리</li>
+          <li>OpenAI 호환 주소 하나로 모든 배포 호출, 도구 호출(tool calling) 지원 (Qwen 계열)</li>
+          <li>vLLM·SGLang 런타임으로 LLM과 임베딩 모델 서빙</li>
+          <li>GPU 1장을 메모리 단위로 나눠 여러 모델을 올리는 GPU 공유</li>
+        </ul>
+        <ul class="lp-check">
+          <li>처리량·지연시간·GPU·노드 사용률 모니터링과 Pod 로그</li>
+          <li>설정 변경 실패 시 자동 롤백, 클러스터 장애 시 재배치, 운영 알림</li>
+          <li>조직별 권한과 정책, API 키별 요청·토큰 한도</li>
+          <li>배포별 성능 벤치마크 실행과 기록 보관</li>
+        </ul>
       </div>
       <div class="lp-pair" style="margin-top:2.5rem;">
         <figure class="lp-figure"><img src="{{ base_path }}/images/portfolio/hmas/v0.7/02-dashboard.png" alt="대시보드 라이트 모드"/><figcaption>라이트 모드</figcaption></figure>
@@ -141,7 +127,7 @@ header:
   <section class="lp-section">
     <div class="lp-wrap">
       <p class="lp-eyebrow">Fit</p>
-      <h2 class="lp-h2">이런 환경을 생각하고 만듭니다</h2>
+      <h2 class="lp-h2">이런 환경에 적합합니다</h2>
       <p class="lp-sub">GPU 서버가 몇 대에서 수십 대, 클라우드는 쓰기 어렵고, 서빙만 보는 사람은 따로 없는 곳. 기존 Kubernetes 위에 설치하고, 데이터와 모델은 그 안에 머뭅니다. 클러스터 하나에서 시작해 GPU 서버가 늘면 클러스터를 더 붙이면 됩니다.</p>
     </div>
   </section>
@@ -166,8 +152,8 @@ header:
   <!-- ===================== CTA ===================== -->
   <section class="lp-section lp-final">
     <div class="lp-wrap">
-      <h2 class="lp-h2">써보고 싶다면</h2>
-      <p class="lp-sub">아직 제 환경에서만 돌고 있어서, 다른 환경에서 써보고 싶은 분이 있으면 연락 주세요.<br/>설치를 같이 해보는 정도는 언제든 환영입니다.</p>
+      <h2 class="lp-h2">도입을 검토하고 있다면</h2>
+      <p class="lp-sub">사용 환경을 알려 주시면 설치와 검증을 함께 진행합니다.</p>
       <div class="lp-cta">
         <a class="lp-btn lp-btn--line" href="{{ base_path }}/products/h-mas/">자세한 문서 보기</a>
         <a class="lp-btn lp-btn--solid" href="{{ base_path }}/contact/">문의하기</a>
